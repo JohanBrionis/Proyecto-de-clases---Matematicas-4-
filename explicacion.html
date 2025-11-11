@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explicación Matemática – Simulador Mines</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+      body {
+  animation: fadeIn 0.5s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+    </style>
+</head>
+<body>
+  <div class="app" style="display:flex;flex-direction:column;align-items:center;padding:30px;">
+
+    <header style="text-align:center;margin-bottom:24px;">
+      <h1 style="color:var(--accent);"> Explicación Matemática del Simulador Mines</h1>
+      <p style="color:var(--muted);max-width:800px;">
+        Este módulo explica paso a paso las fórmulas matemáticas utilizadas en el simulador y cómo
+        representan las probabilidades reales del juego.  
+        Cada expresión está renderizada con <strong>MathJax</strong> para facilitar la comprensión.
+      </p>
+      <a href="index.html" class="btn primary" style="margin-top:16px;">⬅ Volver al simulador</a>
+    </header>
+
+    <main style="max-width:850px;width:100%;background:rgba(255,255,255,0.03);border-radius:14px;padding:22px;">
+      
+      <section class="formula-box">
+        <h2> Probabilidad de sobrevivir $k$ turnos</h2>
+        <p>Se basa en la <strong>distribución hipergeométrica</strong>:</p>
+        <p>$$P(\text{sobrevivir } k) = \frac{\binom{N-M}{k}}{\binom{N}{k}} = \prod_{j=0}^{k-1}\frac{N-M-j}{N-j}$$</p>
+        <p><em>Explica la probabilidad exacta de abrir $k$ casillas seguras sin encontrar una mina.</em></p>
+        <ul>
+          <li>$N$: número total de celdas.</li>
+          <li>$M$: cantidad de minas.</li>
+          <li>$k$: casillas abiertas.</li>
+        </ul>
+      </section>
+
+      <section class="formula-box">
+        <h2> Probabilidad condicional de mina</h2>
+        <p>Basado en <strong>probabilidad condicional</strong>:</p>
+        <p>$$P(\text{mina siguiente}) = \frac{M}{N - k}$$</p>
+        <p>Indica el riesgo actual al seleccionar la siguiente celda.</p>
+      </section>
+
+      <section class="formula-box">
+        <h2> Multiplicador justo y ventaja de la casa</h2>
+        <p>El <em>payout justo</em> se define como el inverso de la probabilidad de éxito:</p>
+        <p>$$\text{Multiplicador justo} = \frac{1}{P(\text{sobrevivir } k)}$$</p>
+        <p>Con la ventaja del 3% aplicada:</p>
+        <p>$$\text{Multiplicador real} = \frac{1}{P(\text{sobrevivir } k)} (1 - 0.03)$$</p>
+      </section>
+
+      <section class="formula-box">
+        <h2> Aproximaciones continuas</h2>
+        <p>Para cálculos rápidos se usan modelos aproximados:</p>
+        <ul>
+          <li>Modelo continuo: $$P(k) \approx \left(\frac{N-k}{N}\right)^M$$</li>
+          <li>Modelo exponencial: $$P(k) \approx e^{-kM/N}$$</li>
+        </ul>
+        <p>Estas fórmulas provienen del análisis de funciones exponenciales y son útiles para simulaciones grandes.</p>
+      </section>
+
+      <section class="formula-box">
+        <h2> Derivada de la probabilidad</h2>
+        <p>La tasa de cambio de la probabilidad se obtiene mediante cálculo diferencial:</p>
+        <p>$$\frac{dP}{dk} = -\frac{M}{N-k} P(k)$$</p>
+        <p>Describe cómo disminuye la probabilidad a medida que se abren más celdas.</p>
+      </section>
+
+      <section class="formula-box">
+        <h2>6 Áreas matemáticas involucradas</h2>
+        <ul>
+          <li> <strong>Combinatoria y Probabilidad</strong> — modelos de conteo exacto.</li>
+          <li> <strong>Probabilidad condicional</strong> — riesgo dinámico.</li>
+          <li> <strong>Estadística aplicada</strong> — expectativa y ventaja de la casa.</li>
+          <li> <strong>Cálculo diferencial</strong> — tasas de cambio y derivadas.</li>
+          <li> <strong>Simulación Monte Carlo</strong> — generación aleatoria de minas.</li>
+        </ul>
+      </section>
+
+      <section class="formula-box">
+        <h2> Interpretación general</h2>
+        <p>
+          El simulador combina estadística y programación para mostrar cómo las leyes de la probabilidad 
+          se manifiestan en tiempo real.  
+          Cada partida es un experimento probabilístico visual, y las fórmulas permiten predecir 
+          la evolución del riesgo, el multiplicador y la expectativa de ganancia.
+        </p>
+      </section>
+
+    </main>
+
+    <footer style="margin-top:28px;color:var(--muted);text-align:center;">
+      <p>Proyecto de simulación matemática — inspirado en el juego Mines </p>
+      <a href="index.html" class="btn secondary" style="margin-top:8px;">⬅ Volver al simulador</a>
+    </footer>
+
+  </div>
+
+</body>
+</html>
